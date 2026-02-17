@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+  margin: 0%;
+  padding: 0%;
+  background-color: #f7e7cd;
+}
+body {
+  display: grid;
+  grid-template-areas:
+    "nav"
+    "menu"
+    "main"
+    "footer";
+  min-width: 90vh;
+  grid-template-rows: auto auto auto 70px;
+  grid-template-columns: auto;
+}
+nav {
+  grid-area: nav;
+  width: 100%;
+}
+menu {
+  display: flex;
+  flex-direction: row;
+  grid-area: menu;
+  padding: 16px;
+  gap: 35px;
+  justify-content: center;
+}
+
+main {
+  grid-area: main;
+}
+footer {
+  grid-area: footer;
+}
+img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+}
+.card-img {
+  transition:
+    2s,
+    color 1s;
+  -webkit-transition:
+    2s,
+    color 1s;
+  -moz-transition:
+    2s,
+    color 1s;
+  width: 300px;
+  height: 300px;
+}
+.card-img:hover {
+  transform: scale3d(0.9, 0.9, 0.9);
+  -webkit-transform: scale3d(0.9, 0.9, 0.9);
+  -moz-transform: scale3d(0.9, 0.9, 0.9);
+  object-fit: cover;
+  width: 250px;
+  height: 250px;
+  text-transform: capitalize;
+  transform: detalles;
+}
+button {
+  transition:
+    0.5s,
+    color 0.1s;
+  -webkit-transition:
+    0.5s,
+    color 0.1s;
+  -moz-transition:
+    0.5s,
+    color 0.1s;
+}
+button:hover {
+  transform: rotateX(360deg);
+  -webkit-transform: rotateX(360deg);
+  -moz-transform: rotateX(360deg);
+  
+}
+.grid-platos {
+  display: grid;
+  grid-template-columns: auto;
+  gap: 20px;
+  padding: 20px;
+}
+.card-plato {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid rgb(201, 216, 147);
+  overflow: hidden;
+  border-radius: 8px;
+}
+.card-texto {
+  padding: 10px;
+}
+h2 {
+  display: none;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0%;
+}
+.card-desc {
+  font-size: 14px;
+  color: #292929;
+  padding: 8px;
+  border: solid 2px rgb(216, 213, 147);
+  border-radius: 4px;
+}
+@media screen and (min-width: 576px) {
+  body {
+    grid-template-areas:
+      "nav nav"
+      "menu main"
+      "footer main";
+    grid-template-columns: 100x auto;
+    grid-template-rows: 70px auto 30px;
+  }
+  h2 {
+    display: flex;
+  }
+  .grid-platos {
+    grid-template-columns: auto auto auto;
+  }
+  menu {
+    flex-direction: column;
+  }
+}
+@keyframes detalles {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  50% {
+    transform: scale3d(0.9, 0.9, 0.9);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
